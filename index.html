@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskora - My Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6.5 12.5l3.5 3.5 7.5-8" />
+                    </svg>
+                </span>
+                <span>Taskora</span>
+            </div>
+
+            <div class="hero-copy">
+                <p class="eyebrow">Monday, 14 October</p>
+                <h1>Make today count.</h1>
+                <p>You have <strong>0 tasks</strong> to complete. Take one step at a time.</p>
+            </div>
+
+            <button class="add-button" id="open-task-dialog" type="button">
+                <span aria-hidden="true">+</span>
+                Add new task
+            </button>
+        </section>
+
+        <section class="tasks-section">
+            <div class="section-heading">
+                <div>
+                    <h2>All tasks</h2>
+                    <p>Everything you need to do, in one place.</p>
+                </div>
+                <span class="task-count">0 tasks</span>
+            </div>
+
+            <div class="task-list" id="task-list" aria-label="All tasks">
+                <div class="empty-state" aria-label="No tasks">
+                    <span class="empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M8 5h11M8 12h11M8 19h11M3.5 5h.01M3.5 12h.01M3.5 19h.01" /></svg>
+                    </span>
+                    <h3>No tasks yet</h3>
+                    <p>Add your first task to start planning your day.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+        <form class="task-form" id="task-form" method="dialog">
+            <div class="dialog-header">
+                <div>
+                    <p class="dialog-eyebrow" id="dialog-eyebrow">Create a task</p>
+                    <h2 id="dialog-title">Add a new task</h2>
+                </div>
+                <button class="close-button" id="close-task-dialog" type="button" aria-label="Close">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+            </div>
+
+            <div class="form-field">
+                <label for="task-title">Task name</label>
+                <input id="task-title" name="title" type="text" placeholder="What needs to be done?" required>
+            </div>
+
+            <div class="form-field">
+                <label for="task-description">Description</label>
+                <textarea id="task-description" name="description" rows="4" placeholder="Add a few details..."></textarea>
+            </div>
+
+            <div class="form-field">
+                <label for="task-date">Due date</label>
+                <input id="task-date" name="date" type="date">
+            </div>
+
+            <div class="dialog-actions">
+                <button class="cancel-button" id="cancel-task-dialog" type="button">Cancel</button>
+                <button class="save-button" id="save-task-button" type="submit">
+                    <span aria-hidden="true">+</span>
+                    <span id="save-task-label">Add task</span>
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="scrip.js"></script>
+</body>
+</html>
